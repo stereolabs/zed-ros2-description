@@ -2,6 +2,11 @@
 Changelog for package zed_description
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Place the left and right camera frames of the ZED X, ZED X Mini, ZED X Nano and ZED 2i at the measured depth origin (entrance pupil of the left lens)
+* Add the ``camera_lens`` argument (``wide`` or ``narrow``) to select the ZED X and ZED X Mini lens option
+
 0.2.0 (2026-10-07)
 ------------------
 * Fix URDF offset for some camera models
