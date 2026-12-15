@@ -66,9 +66,36 @@ source ~/.bashrc
 You can visualize the 3D model of each camera in Rviz2 (without starting a ZED ROS2 Wrapper node) by using this command:
 
 ```bash
-ros2 launch zed_description zed_viz.launch.py camera_model:=<camera_model>
+ros2 launch zed_description zed_viz.launch.py camera_model:=<camera_model> [camera_lens:=<camera_lens>]
 ```
 
-where `camera_model` can be one of 'zed', 'zedm', 'zed2', 'zed2i', 'zedx', 'zedxm', 'zedxnano', 'zedxhdrmini', 'zedxhdr', 'zedxhdrmax','zedxonegs', 'zedxones', 'zedxone4k','zedxonehdr'.
+where `camera_model` can be one of 'zed', 'zedm', 'zed2', 'zed2i', 'zedx', 'zedxm', 'zedxnano', 'zedxhdrmini', 'zedxhdr', 'zedxhdrmax', 'zedrgs', 'zedrhdr', 'zedrhdrmax', 'virtual', 'zedxonegs', 'zedxones', 'zedxone4k', 'zedxonehdr', 'zedxonecore', 'zedronegs', 'zedronehdr'.
+
+`camera_lens` selects the lens option of the cameras available with several lenses: 'wide' (default), 'narrow' or 'fisheye'.
+
+| Camera model | Lens options |
+| --- | --- |
+| `zedx`, `zedxm`, `zedrgs`, `zedrhdr`, `zedrhdrmax`, `zedxonegs`, `zedronegs`, `zedronehdr` | `wide`, `narrow` |
+| `zedxones`, `zedxonecore` | `wide`, `narrow`, `fisheye` |
+| other models | single option, `camera_lens` is ignored |
+
+The ZED SDK does not distinguish the ZED R cameras from the ZED X cameras, and the ZED X One S from the ZED X One GS. Set `camera_model` explicitly to get the right 3D model: `zedrgs` (ZED R GS, ZED X for the SDK), `zedrhdr` (ZED R HDR, ZED X HDR for the SDK), `zedrhdrmax` (ZED R Max HDR, ZED X HDR Max for the SDK), `zedronegs` (ZED R One GS, ZED X One GS for the SDK), `zedronehdr` (ZED R One HDR, ZED X One HDR for the SDK), `zedxones` (ZED X One S, ZED X One GS for the SDK).
+
+The 3D models are in the `meshes` folder, named `<camera_model>_<camera_lens>.stl` (or `<camera_model>.stl` for the cameras with a single lens option). They follow the ROS convention: X forward, Y left, Z up, with the origin on the mounting thread under the camera (`<camera_name>_camera_link`). The ZED R and ZED R One camera models do not include the tilting bracket: see below. The meshes are generated from the Stereolabs STEP files with [`scripts/step_to_stl.py`](scripts/README.md).
+
+### ZED R tilting bracket
+
+The ZED R and ZED R One cameras can be described with their tilting bracket:
+
+```bash
+ros2 launch zed_description zed_viz.launch.py camera_model:=zedrgs enable_bracket:=true bracket_tilt:=15.0
+```
+
+- `enable_bracket` (`false` by default) adds the bracket. `<camera_name>_bracket_link`, at the center of the base under the plate, becomes the root of the camera description: attach it to your robot. `<camera_name>_camera_link` is its child, through `<camera_name>_bracket_tilt_link` on the tilt axis (13 mm behind and 50 mm above the base center).
+- `bracket_tilt` is the tilt of the camera in degrees, positive down (ROS pitch), from -90.0 (up) to 45.0 (down), the limits of the arc slots.
+
+The same options exist in `zed_descr.urdf.xacro` and in the `zed_camera` macro (`enable_bracket`, `bracket_tilt`).
+
+> :pushpin: **Note**: with the bracket, `<camera_name>_camera_link` has a parent in the URDF. If the ZED ROS 2 Wrapper publishes the odometry of the camera, set its positional tracking `base_frame` to `<camera_name>_bracket_link` (or to a frame of your robot), otherwise `<camera_name>_camera_link` gets two parents in TF.
 
 > :pushpin: **Note**: This command must be used only to debug the correct URDF behaviors. It does not start a working ZED node.
