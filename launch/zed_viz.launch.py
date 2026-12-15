@@ -39,6 +39,7 @@ def launch_setup(context, *args, **kwargs):
     
     camera_model = LaunchConfiguration('camera_model')    
     camera_model_val = camera_model.perform(context)  
+    camera_lens_val = LaunchConfiguration('camera_lens').perform(context)
     camera_name_val = 'zed'
     
     # URDF/xacro file to be loaded by the Robot State Publisher node
@@ -59,6 +60,9 @@ def launch_setup(context, *args, **kwargs):
     xacro_command.append(' ')
     xacro_command.append('camera_model:=')
     xacro_command.append(camera_model_val)
+    xacro_command.append(' ')
+    xacro_command.append('camera_lens:=')
+    xacro_command.append(camera_lens_val)
 
     # Robot State Publisher node
     rsp_name = camera_model_val + '_state_publisher'
@@ -97,17 +101,24 @@ def launch_setup(context, *args, **kwargs):
 def generate_launch_description():
     return LaunchDescription(
         [
-            # Declare launch arguments            
+            # Declare launch arguments
             DeclareLaunchArgument(
                 'camera_model',
                 description='[REQUIRED] The model of the camera. Using a wrong camera model can disable camera features.',
                 choices=[
-                	'zed', 'zedm', 'zed2', 'zed2i', 
-                	'zedx', 'zedxm', 'zedxnano',
-                	'zedxhdr', 'zedxhdrmini', 'zedxhdrmax', 
-                	'virtual', 
-                	'zedxonegs', 'zedxones', 'zedxone4k', 'zedxonehdr', 'zedxonecore'
+                    'zed', 'zedm', 'zed2', 'zed2i',
+                    'zedx', 'zedxm', 'zedxnano',
+                    'zedxhdr', 'zedxhdrmini', 'zedxhdrmax',
+                    'zedrgs', 'zedrhdr', 'zedrhdrmax',
+                    'virtual',
+                    'zedxonegs', 'zedxones', 'zedxone4k', 'zedxonehdr', 'zedxonecore',
+                    'zedronegs', 'zedronehdr'
                 ]),
+            DeclareLaunchArgument(
+                'camera_lens',
+                default_value='wide',
+                description='The lens option of the camera, used by the models available with several lenses. `fisheye` is available only for `zedxones` and `zedxonecore`.',
+                choices=['wide', 'narrow', 'fisheye']),
             OpaqueFunction(function=launch_setup)
         ]
     )

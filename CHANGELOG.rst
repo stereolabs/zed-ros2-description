@@ -5,7 +5,11 @@ Changelog for package zed_description
 Forthcoming
 -----------
 * Place the left and right camera frames of the ZED X, ZED X Mini, ZED X Nano and ZED 2i at the measured depth origin (entrance pupil of the left lens)
-* Add the ``camera_lens`` argument (``wide`` or ``narrow``) to select the ZED X and ZED X Mini lens option
+* Add the ``camera_lens`` argument (``wide``, ``narrow`` or ``fisheye``) to select the lens option of the camera
+* Update the 3D models of all the cameras from the Stereolabs CAD files (https://www.stereolabs.com/3dmodels), with one model for each lens option
+* Add the ZED R GS, ZED R HDR, ZED R Max HDR, ZED R One GS and ZED R One HDR cameras (``zedrgs``, ``zedrhdr``, ``zedrhdrmax``, ``zedronegs``, ``zedronehdr``)
+* Add the ``camera_lens`` argument to ``zed_viz.launch.py``
+* Add ``scripts/step_to_stl.py`` to generate the meshes from the Stereolabs STEP files
 
 0.2.0 (2026-10-07)
 ------------------

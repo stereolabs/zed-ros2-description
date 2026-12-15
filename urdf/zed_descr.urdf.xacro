@@ -19,7 +19,7 @@
 <robot name="stereolabs_camera" xmlns:xacro="http://ros.org/wiki/xacro">
   <xacro:arg name="camera_name"   default="zed" />
   <xacro:arg name="camera_model"  default="zed" />
-  <!-- Lens option of the ZED X and ZED X Mini: wide or narrow -->
+  <!-- Lens option: wide, narrow or fisheye (see zed_macro.urdf.xacro for the models it applies to) -->
   <xacro:arg name="camera_lens"   default="wide" />
   <xacro:arg name="custom_baseline"  default="0.0" />
   <!-- If GNSS fusion is enabled the position of the antenna with respect to the camera mount point is required -->
