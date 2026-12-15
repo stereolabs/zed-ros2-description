@@ -23,9 +23,11 @@
     Parameters:
       - name: the camera's name.  should match the parameter sent to the launch file for this camera
       - model: the type of camera, one of zed, zedm, zed2, zed2i, zedx, zedxm, virtual
+      - lens: the lens option of the ZED X and ZED X Mini, wide (default) or narrow.
+        It sets the position of the left and right camera frames (entrance pupil of the lens)
       - enable_gnss: if true enable the URDF link
   -->
-  <xacro:macro name="zed_camera" params="name=zed model=zed enable_gnss=false custom_baseline=0 *gnss_origin">
+  <xacro:macro name="zed_camera" params="name=zed model=zed lens=wide enable_gnss=false custom_baseline=0 *gnss_origin">
     <xacro:if value="${model == 'zed'}">
       <xacro:property name="baseline" value="0.12" />
       <xacro:property name="height" value="0.03" />
@@ -62,7 +64,7 @@
       <xacro:property name="bottom_slope" value="0.0" />
       <xacro:property name="screw_offset_x" value="-0.01" />
       <xacro:property name="screw_offset_z" value="0.0" />
-      <xacro:property name="optical_offset_x" value="-0.005" />
+      <xacro:property name="optical_offset_x" value="0.0182" />
       <xacro:property name="mono" value="false" />
       <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
     </xacro:if>
@@ -72,7 +74,7 @@
       <xacro:property name="bottom_slope" value="0.0" />
       <xacro:property name="screw_offset_x" value="0.0" />
       <xacro:property name="screw_offset_z" value="-0.016" />
-      <xacro:property name="optical_offset_x" value="-0.005" />
+      <xacro:property name="optical_offset_x" value="${0.0111 if lens == 'narrow' else 0.0122}" />
       <xacro:property name="mono" value="false" />
       <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
     </xacro:if>
@@ -92,7 +94,7 @@
       <xacro:property name="bottom_slope" value="0.0" />
       <xacro:property name="screw_offset_x" value="0.0" />
       <xacro:property name="screw_offset_z" value="-0.016" />
-      <xacro:property name="optical_offset_x" value="-0.005" />
+      <xacro:property name="optical_offset_x" value="${0.0109 if lens == 'narrow' else 0.0104}" />
       <xacro:property name="mono" value="false" />
       <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
     </xacro:if>
@@ -102,7 +104,7 @@
       <xacro:property name="bottom_slope" value="0.0" />
       <xacro:property name="screw_offset_x" value="0.0" />
       <xacro:property name="screw_offset_z" value="-0.01525" />
-      <xacro:property name="optical_offset_x" value="-0.0035" />
+      <xacro:property name="optical_offset_x" value="0.0096" />
       <xacro:property name="mono" value="false" />
       <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
     </xacro:if>
