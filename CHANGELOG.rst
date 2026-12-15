@@ -10,6 +10,7 @@ Forthcoming
 * Add the ZED R GS, ZED R HDR, ZED R Max HDR, ZED R One GS and ZED R One HDR cameras (``zedrgs``, ``zedrhdr``, ``zedrhdrmax``, ``zedronegs``, ``zedronehdr``)
 * Add the ``camera_lens`` argument to ``zed_viz.launch.py``
 * Add ``scripts/step_to_stl.py`` to generate the meshes from the Stereolabs STEP files
+* Add the ZED R tilting bracket: ``enable_bracket`` and ``bracket_tilt`` (degrees, positive down) options, with ``<camera_name>_bracket_link`` at the center of the base as root
 
 0.2.0 (2026-10-07)
 ------------------

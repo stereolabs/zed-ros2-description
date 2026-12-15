@@ -30,5 +30,10 @@
     "zedronegs_narrow": {"step": "ZED R One GS - Narrow lens.step", "axes": "-y,x,z", "origin": [0, 0, 0], "bracket_crop": {"half_width": 30.35, "x_min": 1.0}},
     "zedronehdr_wide": {"step": "ZED R One HDR - Wide lens.step", "axes": "-y,x,z", "origin": [0, 0, 0], "bracket_crop": {"half_width": 30.35, "x_min": 1.0}},
     "zedronehdr_narrow": {"step": "ZED R One HDR - Narrow lens.step", "axes": "-y,x,z", "origin": [0, 0, 0], "bracket_crop": {"half_width": 30.35, "x_min": 1.0}}
+  },
+  "brackets": {
+    "zedr_bracket": {"mesh": "zedrgs_wide", "arm_outer": 92.45, "pivot": [-13.8, 22.5], "lock": [-4.8, 22.5], "base_center": [-26.8, -27.5]},
+    "zedrmax_bracket": {"mesh": "zedrhdrmax_wide", "arm_outer": 117.95, "pivot": [-13.8, 22.5], "lock": [-4.8, 22.5], "base_center": [-26.8, -27.5]},
+    "zedrone_bracket": {"mesh": "zedronegs_wide", "arm_outer": 32.95, "pivot": [-15.3, 22.5], "lock": [-6.3, 22.5], "base_center": [-28.3, -27.5]}
   }
 }

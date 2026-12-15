@@ -40,6 +40,8 @@ def launch_setup(context, *args, **kwargs):
     camera_model = LaunchConfiguration('camera_model')    
     camera_model_val = camera_model.perform(context)  
     camera_lens_val = LaunchConfiguration('camera_lens').perform(context)
+    enable_bracket_val = LaunchConfiguration('enable_bracket').perform(context)
+    bracket_tilt_val = LaunchConfiguration('bracket_tilt').perform(context)
     camera_name_val = 'zed'
     
     # URDF/xacro file to be loaded by the Robot State Publisher node
@@ -63,6 +65,12 @@ def launch_setup(context, *args, **kwargs):
     xacro_command.append(' ')
     xacro_command.append('camera_lens:=')
     xacro_command.append(camera_lens_val)
+    xacro_command.append(' ')
+    xacro_command.append('enable_bracket:=')
+    xacro_command.append(enable_bracket_val)
+    xacro_command.append(' ')
+    xacro_command.append('bracket_tilt:=')
+    xacro_command.append(bracket_tilt_val)
 
     # Robot State Publisher node
     rsp_name = camera_model_val + '_state_publisher'
@@ -91,7 +99,9 @@ def launch_setup(context, *args, **kwargs):
         executable='rviz2',
         name=camera_name_val +'_rviz2',
         output='screen',
-        arguments=[['-d'], [config_rviz2]],
+        # With the bracket, display the camera from the bracket base (root of the description)
+        arguments=[['-d'], [config_rviz2]] + (
+            [['-f'], [camera_name_val + '_bracket_link']] if enable_bracket_val == 'true' else []),
         parameters=[]
     )
     return_array.append(rviz2_node)
@@ -119,6 +129,15 @@ def generate_launch_description():
                 default_value='wide',
                 description='The lens option of the camera, used by the models available with several lenses. `fisheye` is available only for `zedxones` and `zedxonecore`.',
                 choices=['wide', 'narrow', 'fisheye']),
+            DeclareLaunchArgument(
+                'enable_bracket',
+                default_value='false',
+                description='ZED R and ZED R One only: add the tilting bracket. `<camera_name>_bracket_link`, at the center of the base, becomes the root of the camera.',
+                choices=['true', 'false']),
+            DeclareLaunchArgument(
+                'bracket_tilt',
+                default_value='0.0',
+                description='Tilt of the camera on the bracket in degrees, positive down, from -90.0 (up) to 45.0 (down). Used only with `enable_bracket:=true`.'),
             OpaqueFunction(function=launch_setup)
         ]
     )

@@ -31,8 +31,12 @@
         known, the position of the left and right camera frames (entrance pupil of the lens).
         Ignored by the other models.
       - enable_gnss: if true enable the URDF link
+      - enable_bracket: ZED R and ZED R One only. If true add the tilting bracket: <name>_bracket_link, at the
+        center of the base under the plate, becomes the root of the camera (attach it to the robot) and
+        <name>_camera_link is its child, through the tilt axis.
+      - bracket_tilt: tilt of the camera on the bracket [deg], positive down (pitch), from -90 (up) to 45 (down)
   -->
-  <xacro:macro name="zed_camera" params="name=zed model=zed lens=wide enable_gnss=false custom_baseline=0 *gnss_origin">
+  <xacro:macro name="zed_camera" params="name=zed model=zed lens=wide enable_gnss=false custom_baseline=0 enable_bracket=false bracket_tilt=0 *gnss_origin">
     <xacro:if value="${model == 'zed'}">
       <xacro:property name="baseline" value="0.12" />
       <xacro:property name="height" value="0.03" />
@@ -283,6 +287,68 @@
 
     <!-- Camera mounting point (the threaded screw hole in the bottom) -->
     <link name="${name}_camera_link" />
+
+    <!-- ZED R tilting bracket. Bracket frame: origin at the center of the base, under the plate.
+         The tilt axis is 13 mm behind and 50 mm above it, at the height of the optical axis (22.5 mm above
+         camera_link). The lock knobs slide in the arc slots: they turn with the camera. -->
+    <xacro:property name="bracket_on" value="${str(enable_bracket).lower() in ('true', '1')}" />
+    <xacro:if value="${bracket_on}">
+      <xacro:property name="bracket_meshes" value="${dict(zedrgs='zedr_bracket', zedrhdr='zedr_bracket', zedrhdrmax='zedrmax_bracket', zedronegs='zedrone_bracket', zedronehdr='zedrone_bracket')}" />
+      <xacro:if value="${model not in bracket_meshes}">
+        ${xacro.fatal("The tilting bracket is available only for the ZED R and ZED R One cameras (" + ', '.join(sorted(bracket_meshes)) + "), not for '" + model + "'")}
+      </xacro:if>
+      <xacro:if value="${not -90.0 &lt;= float(bracket_tilt) &lt;= 45.0}">
+        ${xacro.fatal("bracket_tilt must be between -90 (up) and 45 (down) degrees: " + str(bracket_tilt))}
+      </xacro:if>
+      <xacro:property name="bracket_mesh" value="${bracket_meshes[model]}" />
+      <!-- Position of camera_link with respect to the tilt axis -->
+      <xacro:property name="bracket_camera_x" value="${0.0153 if model.startswith('zedrone') else 0.0138}" />
+
+      <link name="${name}_bracket_link">
+        <visual>
+          <origin xyz="0 0 0" rpy="0 0 0"/>
+          <geometry>
+            <mesh filename="package://zed_description/meshes/${bracket_mesh}.stl"/>
+          </geometry>
+          <material name="cam_mat">
+            <color rgba="${mat}"/>
+          </material>
+        </visual>
+        <collision>
+          <origin xyz="0 0 0" rpy="0 0 0"/>
+          <geometry>
+            <mesh filename="package://zed_description/meshes/${bracket_mesh}.stl"/>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="${name}_bracket_tilt_joint" type="fixed">
+        <parent link="${name}_bracket_link"/>
+        <child link="${name}_bracket_tilt_link"/>
+        <origin xyz="0.013 0 0.05" rpy="0 ${float(bracket_tilt) * M_PI / 180.0} 0" />
+      </joint>
+      <link name="${name}_bracket_tilt_link">
+        <visual>
+          <origin xyz="0 0 0" rpy="0 0 0"/>
+          <geometry>
+            <mesh filename="package://zed_description/meshes/${bracket_mesh}_lock.stl"/>
+          </geometry>
+          <material name="cam_mat">
+            <color rgba="${mat}"/>
+          </material>
+        </visual>
+        <collision>
+          <origin xyz="0 0 0" rpy="0 0 0"/>
+          <geometry>
+            <mesh filename="package://zed_description/meshes/${bracket_mesh}_lock.stl"/>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="${name}_bracket_camera_joint" type="fixed">
+        <parent link="${name}_bracket_tilt_link"/>
+        <child link="${name}_camera_link"/>
+        <origin xyz="${bracket_camera_x} 0 -0.0225" rpy="0 0 0" />
+      </joint>
+    </xacro:if>
     
     <!-- Camera Center -->
     <link name="${name}_camera_center">
