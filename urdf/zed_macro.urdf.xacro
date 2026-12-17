@@ -22,10 +22,21 @@
   <!--
     Parameters:
       - name: the camera's name.  should match the parameter sent to the launch file for this camera
-      - model: the type of camera, one of zed, zedm, zed2, zed2i, zedx, zedxm, virtual
+      - model: the type of camera, one of zed, zedm, zed2, zed2i, zedx, zedxm, zedxnano, zedxhdr,
+        zedxhdrmini, zedxhdrmax, zedrgs, zedrhdr, zedrhdrmax, virtual, zedxonegs, zedxones, zedxone4k,
+        zedxonehdr, zedronegs, zedronehdr, zedxonecore
+      - lens: the lens option, wide (default), narrow or fisheye. It selects the 3D model of the cameras
+        available with several lens options (zedx, zedxm, zedrgs, zedrhdr, zedrhdrmax, zedxonegs, zedxones,
+        zedronegs, zedronehdr, zedxonecore; fisheye only for zedxones and zedxonecore) and, where it is
+        known, the position of the left and right camera frames (entrance pupil of the lens).
+        Ignored by the other models.
       - enable_gnss: if true enable the URDF link
+      - enable_bracket: ZED R and ZED R One only. If true add the tilting bracket: <name>_bracket_link, at the
+        center of the base under the plate, becomes the root of the camera (attach it to the robot) and
+        <name>_camera_link is its child, through the tilt axis.
+      - bracket_tilt: tilt of the camera on the bracket [deg], positive down (pitch), from -90 (up) to 45 (down)
   -->
-  <xacro:macro name="zed_camera" params="name=zed model=zed enable_gnss=false custom_baseline=0 *gnss_origin">
+  <xacro:macro name="zed_camera" params="name=zed model=zed lens=wide enable_gnss=false custom_baseline=0 enable_bracket=false bracket_tilt=0 *gnss_origin">
     <xacro:if value="${model == 'zed'}">
       <xacro:property name="baseline" value="0.12" />
       <xacro:property name="height" value="0.03" />
@@ -35,6 +46,7 @@
       <xacro:property name="optical_offset_x" value="-0.005" />
       <xacro:property name="mono" value="false" />
       <xacro:property name="mat" value="0.8 0.8 0.8 1.0" />
+      <xacro:property name="lenses" value="" />
     </xacro:if>
     <xacro:if value="${model == 'zedm'}">
       <xacro:property name="baseline" value="0.063" />
@@ -45,6 +57,7 @@
       <xacro:property name="optical_offset_x" value="0.0" />
       <xacro:property name="mono" value="false" />
       <xacro:property name="mat" value="0 0 0 1.0" />
+      <xacro:property name="lenses" value="" />
     </xacro:if>
     <xacro:if value="${model == 'zed2'}">
       <xacro:property name="baseline" value="0.12" />
@@ -55,6 +68,7 @@
       <xacro:property name="optical_offset_x" value="-0.005" />
       <xacro:property name="mono" value="false" />
       <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
+      <xacro:property name="lenses" value="" />
     </xacro:if>
     <xacro:if value="${model == 'zed2i'}">
       <xacro:property name="baseline" value="0.12" />
@@ -62,9 +76,10 @@
       <xacro:property name="bottom_slope" value="0.0" />
       <xacro:property name="screw_offset_x" value="-0.01" />
       <xacro:property name="screw_offset_z" value="0.0" />
-      <xacro:property name="optical_offset_x" value="-0.005" />
+      <xacro:property name="optical_offset_x" value="0.0182" />
       <xacro:property name="mono" value="false" />
       <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
+      <xacro:property name="lenses" value="" />
     </xacro:if>
     <xacro:if value="${model == 'zedx'}">
       <xacro:property name="baseline" value="0.12" />
@@ -72,9 +87,10 @@
       <xacro:property name="bottom_slope" value="0.0" />
       <xacro:property name="screw_offset_x" value="0.0" />
       <xacro:property name="screw_offset_z" value="-0.016" />
-      <xacro:property name="optical_offset_x" value="-0.005" />
+      <xacro:property name="optical_offset_x" value="${0.0111 if lens == 'narrow' else 0.0122}" />
       <xacro:property name="mono" value="false" />
       <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
+      <xacro:property name="lenses" value="wide narrow" />
     </xacro:if>
     <xacro:if value="${model == 'zedxhdr'}">
       <xacro:property name="baseline" value="0.12" />
@@ -85,6 +101,7 @@
       <xacro:property name="optical_offset_x" value="-0.005" />
       <xacro:property name="mono" value="false" />
       <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
+      <xacro:property name="lenses" value="" />
     </xacro:if>
     <xacro:if value="${model == 'zedxm'}">
       <xacro:property name="baseline" value="0.05" />
@@ -92,9 +109,10 @@
       <xacro:property name="bottom_slope" value="0.0" />
       <xacro:property name="screw_offset_x" value="0.0" />
       <xacro:property name="screw_offset_z" value="-0.016" />
-      <xacro:property name="optical_offset_x" value="-0.005" />
+      <xacro:property name="optical_offset_x" value="${0.0109 if lens == 'narrow' else 0.0104}" />
       <xacro:property name="mono" value="false" />
       <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
+      <xacro:property name="lenses" value="wide narrow" />
     </xacro:if>
     <xacro:if value="${model == 'zedxnano'}">
       <xacro:property name="baseline" value="0.018" />
@@ -102,9 +120,10 @@
       <xacro:property name="bottom_slope" value="0.0" />
       <xacro:property name="screw_offset_x" value="0.0" />
       <xacro:property name="screw_offset_z" value="-0.01525" />
-      <xacro:property name="optical_offset_x" value="-0.0035" />
+      <xacro:property name="optical_offset_x" value="0.0096" />
       <xacro:property name="mono" value="false" />
       <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
+      <xacro:property name="lenses" value="" />
     </xacro:if>
     <xacro:if value="${model == 'zedxhdrmini'}">
       <xacro:property name="baseline" value="0.05" />
@@ -115,6 +134,7 @@
       <xacro:property name="optical_offset_x" value="-0.005" />
       <xacro:property name="mono" value="false" />
       <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
+      <xacro:property name="lenses" value="" />
     </xacro:if>
     <xacro:if value="${model == 'zedxhdrmax'}">
       <xacro:property name="baseline" value="0.170" />
@@ -125,6 +145,47 @@
       <xacro:property name="optical_offset_x" value="-0.005" />
       <xacro:property name="mono" value="false" />
       <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
+      <xacro:property name="lenses" value="" />
+    </xacro:if>
+    <!-- ZED R and ZED R One: camera_link is the 1/4" thread under the housing (the tilting bracket is not
+         part of the 3D model). The optical_offset_x values are the lens position of the CAD model, not a
+         bench measurement: on the ZED X and ZED X Mini the CAD lens position is 1.2 to 4.9 mm behind the
+         measured depth origin. -->
+    <!-- ZED R GS: seen as a ZED X by the ZED SDK -->
+    <xacro:if value="${model == 'zedrgs'}">
+      <xacro:property name="baseline" value="0.12" />
+      <xacro:property name="height" value="0.045" />
+      <xacro:property name="bottom_slope" value="0.0" />
+      <xacro:property name="screw_offset_x" value="0.0" />
+      <xacro:property name="screw_offset_z" value="-0.0225" />
+      <xacro:property name="optical_offset_x" value="${0.0127 if lens == 'narrow' else 0.0103}" />
+      <xacro:property name="mono" value="false" />
+      <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
+      <xacro:property name="lenses" value="wide narrow" />
+    </xacro:if>
+    <!-- ZED R HDR: seen as a ZED X HDR by the ZED SDK -->
+    <xacro:if value="${model == 'zedrhdr'}">
+      <xacro:property name="baseline" value="0.12" />
+      <xacro:property name="height" value="0.045" />
+      <xacro:property name="bottom_slope" value="0.0" />
+      <xacro:property name="screw_offset_x" value="0.0" />
+      <xacro:property name="screw_offset_z" value="-0.0225" />
+      <xacro:property name="optical_offset_x" value="${0.0078 if lens == 'narrow' else 0.0092}" />
+      <xacro:property name="mono" value="false" />
+      <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
+      <xacro:property name="lenses" value="wide narrow" />
+    </xacro:if>
+    <!-- ZED R Max HDR: seen as a ZED X HDR Max by the ZED SDK -->
+    <xacro:if value="${model == 'zedrhdrmax'}">
+      <xacro:property name="baseline" value="0.17" />
+      <xacro:property name="height" value="0.045" />
+      <xacro:property name="bottom_slope" value="0.0" />
+      <xacro:property name="screw_offset_x" value="0.0" />
+      <xacro:property name="screw_offset_z" value="-0.0225" />
+      <xacro:property name="optical_offset_x" value="${0.0078 if lens == 'narrow' else 0.0092}" />
+      <xacro:property name="mono" value="false" />
+      <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
+      <xacro:property name="lenses" value="wide narrow" />
     </xacro:if>
     <xacro:if value="${model == 'virtual'}">
       <xacro:property name="baseline" value="${custom_baseline}" />
@@ -135,6 +196,7 @@
       <xacro:property name="optical_offset_x" value="0.0" />
       <xacro:property name="mono" value="false" />
       <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
+      <xacro:property name="lenses" value="" />
     </xacro:if>
     <xacro:if value="${model == 'zedxonegs'}">
       <xacro:property name="baseline" value="0.0" />
@@ -145,7 +207,9 @@
       <xacro:property name="optical_offset_x" value="-0.005" />
       <xacro:property name="mono" value="true" />
       <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
+      <xacro:property name="lenses" value="wide narrow" />
     </xacro:if>
+    <!-- ZED X One S: seen as a ZED X One GS by the ZED SDK -->
     <xacro:if value="${model == 'zedxones'}">
       <xacro:property name="baseline" value="0.0" />
       <xacro:property name="height" value="0.025" />
@@ -155,6 +219,7 @@
       <xacro:property name="optical_offset_x" value="0.0" />
       <xacro:property name="mono" value="true" />
       <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
+      <xacro:property name="lenses" value="wide narrow fisheye" />
     </xacro:if>
     <xacro:if value="${model == 'zedxone4k'}">
       <xacro:property name="baseline" value="0.0" />
@@ -165,6 +230,7 @@
       <xacro:property name="optical_offset_x" value="0.0" />
       <xacro:property name="mono" value="true" />
       <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
+      <xacro:property name="lenses" value="" />
     </xacro:if>
     <xacro:if value="${model == 'zedxonehdr'}">
       <xacro:property name="baseline" value="0.0" />
@@ -175,6 +241,31 @@
       <xacro:property name="optical_offset_x" value="0.0" />
       <xacro:property name="mono" value="true" />
       <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
+      <xacro:property name="lenses" value="" />
+    </xacro:if>
+    <!-- ZED R One GS: seen as a ZED X One GS by the ZED SDK -->
+    <xacro:if value="${model == 'zedronegs'}">
+      <xacro:property name="baseline" value="0.0" />
+      <xacro:property name="height" value="0.045" />
+      <xacro:property name="bottom_slope" value="0.0" />
+      <xacro:property name="screw_offset_x" value="0.0" />
+      <xacro:property name="screw_offset_z" value="-0.0225" />
+      <xacro:property name="optical_offset_x" value="${0.0113 if lens == 'narrow' else 0.0088}" />
+      <xacro:property name="mono" value="true" />
+      <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
+      <xacro:property name="lenses" value="wide narrow" />
+    </xacro:if>
+    <!-- ZED R One HDR: seen as a ZED X One HDR by the ZED SDK -->
+    <xacro:if value="${model == 'zedronehdr'}">
+      <xacro:property name="baseline" value="0.0" />
+      <xacro:property name="height" value="0.045" />
+      <xacro:property name="bottom_slope" value="0.0" />
+      <xacro:property name="screw_offset_x" value="0.0" />
+      <xacro:property name="screw_offset_z" value="-0.0225" />
+      <xacro:property name="optical_offset_x" value="${0.0099 if lens == 'narrow' else 0.0140}" />
+      <xacro:property name="mono" value="true" />
+      <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
+      <xacro:property name="lenses" value="wide narrow" />
     </xacro:if>
     <xacro:if value="${model == 'zedxonecore'}">
       <xacro:property name="baseline" value="0.0" />
@@ -185,10 +276,79 @@
       <xacro:property name="optical_offset_x" value="0.00086" />
       <xacro:property name="mono" value="true" />
       <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
+      <xacro:property name="lenses" value="wide narrow fisheye" />
     </xacro:if>
+
+    <!-- Mesh: <model>_<lens>.stl for the models available with several lens options, <model>.stl otherwise -->
+    <xacro:if value="${lenses != '' and lens not in lenses.split()}">
+      ${xacro.fatal("Lens '" + lens + "' is not available for the camera model '" + model + "'. Valid options: " + lenses)}
+    </xacro:if>
+    <xacro:property name="mesh_name" value="${model + '_' + lens if lenses != '' else model}" />
 
     <!-- Camera mounting point (the threaded screw hole in the bottom) -->
     <link name="${name}_camera_link" />
+
+    <!-- ZED R tilting bracket. Bracket frame: origin at the center of the base, under the plate.
+         The tilt axis is 13 mm behind and 50 mm above it, at the height of the optical axis (22.5 mm above
+         camera_link). The lock knobs slide in the arc slots: they turn with the camera. -->
+    <xacro:property name="bracket_on" value="${str(enable_bracket).lower() in ('true', '1')}" />
+    <xacro:if value="${bracket_on}">
+      <xacro:property name="bracket_meshes" value="${dict(zedrgs='zedr_bracket', zedrhdr='zedr_bracket', zedrhdrmax='zedrmax_bracket', zedronegs='zedrone_bracket', zedronehdr='zedrone_bracket')}" />
+      <xacro:if value="${model not in bracket_meshes}">
+        ${xacro.fatal("The tilting bracket is available only for the ZED R and ZED R One cameras (" + ', '.join(sorted(bracket_meshes)) + "), not for '" + model + "'")}
+      </xacro:if>
+      <xacro:if value="${not -90.0 &lt;= float(bracket_tilt) &lt;= 45.0}">
+        ${xacro.fatal("bracket_tilt must be between -90 (up) and 45 (down) degrees: " + str(bracket_tilt))}
+      </xacro:if>
+      <xacro:property name="bracket_mesh" value="${bracket_meshes[model]}" />
+      <!-- Position of camera_link with respect to the tilt axis -->
+      <xacro:property name="bracket_camera_x" value="${0.0153 if model.startswith('zedrone') else 0.0138}" />
+
+      <link name="${name}_bracket_link">
+        <visual>
+          <origin xyz="0 0 0" rpy="0 0 0"/>
+          <geometry>
+            <mesh filename="package://zed_description/meshes/${bracket_mesh}.stl"/>
+          </geometry>
+          <material name="cam_mat">
+            <color rgba="${mat}"/>
+          </material>
+        </visual>
+        <collision>
+          <origin xyz="0 0 0" rpy="0 0 0"/>
+          <geometry>
+            <mesh filename="package://zed_description/meshes/${bracket_mesh}.stl"/>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="${name}_bracket_tilt_joint" type="fixed">
+        <parent link="${name}_bracket_link"/>
+        <child link="${name}_bracket_tilt_link"/>
+        <origin xyz="0.013 0 0.05" rpy="0 ${float(bracket_tilt) * M_PI / 180.0} 0" />
+      </joint>
+      <link name="${name}_bracket_tilt_link">
+        <visual>
+          <origin xyz="0 0 0" rpy="0 0 0"/>
+          <geometry>
+            <mesh filename="package://zed_description/meshes/${bracket_mesh}_lock.stl"/>
+          </geometry>
+          <material name="cam_mat">
+            <color rgba="${mat}"/>
+          </material>
+        </visual>
+        <collision>
+          <origin xyz="0 0 0" rpy="0 0 0"/>
+          <geometry>
+            <mesh filename="package://zed_description/meshes/${bracket_mesh}_lock.stl"/>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="${name}_bracket_camera_joint" type="fixed">
+        <parent link="${name}_bracket_tilt_link"/>
+        <child link="${name}_camera_link"/>
+        <origin xyz="${bracket_camera_x} 0 -0.0225" rpy="0 0 0" />
+      </joint>
+    </xacro:if>
     
     <!-- Camera Center -->
     <link name="${name}_camera_center">
@@ -196,7 +356,7 @@
         <visual>
           <origin xyz="${screw_offset_x} 0 ${screw_offset_z}" rpy="0 0 0"/>
           <geometry>
-            <mesh filename="package://zed_description/meshes/${model}.stl"/>
+            <mesh filename="package://zed_description/meshes/${mesh_name}.stl"/>
           </geometry>
           <material name="cam_mat">
             <color rgba="${mat}"/>
@@ -205,7 +365,7 @@
         <collision>
           <origin xyz="${screw_offset_x} 0 ${screw_offset_z}" rpy="0 0 0"/>
           <geometry>
-            <mesh filename="package://zed_description/meshes/${model}.stl"/>
+            <mesh filename="package://zed_description/meshes/${mesh_name}.stl"/>
           </geometry>
         </collision>
       </xacro:unless>

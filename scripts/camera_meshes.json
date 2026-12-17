@@ -1,0 +1,39 @@
+{
+  "_comment": "Mesh name -> STEP file of https://www.stereolabs.com/3dmodels, ROS axes as signed STEP axes (X forward, Y left, Z up), origin in STEP coordinates [mm] (mounting thread under the housing), optional bracket crop [mm, ROS frame]. See scripts/README.md.",
+  "tessellation": {"linear_deflection_mm": 0.2, "angular_deflection_rad": 0.8},
+  "meshes": {
+    "zed": {"step": "ZED.step", "axes": "y,x,-z", "origin": [0.0, 16.503, 42.37]},
+    "zed2": {"step": "ZED 2.step", "axes": "y,-x,z", "origin": [0.0, 16.534, 42.371]},
+    "zedm": {"step": "ZED Mini.step", "axes": "y,-x,z", "origin": [5.54, 7.72, 0.0]},
+    "zed2i": {"step": "ZED 2i.step", "axes": "-y,x,z", "origin": [-36.654, -7.299, 6.264]},
+    "zedx_wide": {"step": "ZED X - Wide lens.step", "axes": "-y,x,z", "origin": [-18.206, 35.597, 50.315]},
+    "zedx_narrow": {"step": "ZED X - Narrow lens.step", "axes": "z,x,y", "origin": [50.478, -25.053, 193.505]},
+    "zedxm_wide": {"step": "ZED X Mini - Wide lens.step", "axes": "-y,x,z", "origin": [-3.072, 5.876, -1.748]},
+    "zedxm_narrow": {"step": "ZED X Mini - Narrow lens.step", "axes": "z,x,y", "origin": [-82.733, -23.73, -26.239]},
+    "zedxnano": {"step": "ZED X Nano.step", "axes": "-y,x,z", "origin": [0.0, 0.0, 0.0]},
+    "zedxonegs_wide": {"step": "ZED X One GS - Wide lens.step", "axes": "-y,x,z", "origin": [2.96, 4.18, -14.75]},
+    "zedxonegs_narrow": {"step": "ZED X One GS - Narrow lens.step", "axes": "z,x,y", "origin": [2.96, -14.75, -4.18]},
+    "zedxone4k": {"step": "ZED X One 4K.step", "axes": "y,z,x", "origin": [-15.5, 6.26, 0.0]},
+    "zedxones_wide": {"step": "ZED X One S - Wide lens.step", "axes": "z,x,y", "origin": [0.0, 0.0, 7.43]},
+    "zedxones_narrow": {"step": "ZED X One S - Narrow lens.step", "axes": "z,x,y", "origin": [0.0, 0.0, 7.43]},
+    "zedxones_fisheye": {"step": "ZED X One S - Fisheye lens.step", "axes": "z,x,y", "origin": [0.0, 0.0, 7.43]},
+    "zedxonecore_wide": {"step": "ZED X One Core - Wide lens.step", "axes": "z,x,y", "origin": [-4.77, -16.66, 3.51]},
+    "zedxonecore_narrow": {"step": "ZED X One Core - Narrow lens.step", "axes": "z,x,y", "origin": [-4.77, -16.66, 3.51]},
+    "zedxonecore_fisheye": {"step": "ZED X One Core - Fisheye lens.step", "axes": "z,x,y", "origin": [-4.77, -16.66, 3.51]},
+    "zedrgs_wide": {"step": "ZED R GS - Wide lens.step", "axes": "-y,x,z", "origin": [8.566, 24.554, 8.489], "bracket_crop": {"half_width": 89.85, "x_min": 2.5}},
+    "zedrgs_narrow": {"step": "ZED R GS - Narrow lens.step", "axes": "-y,x,z", "origin": [8.566, 24.554, 8.489], "bracket_crop": {"half_width": 89.85, "x_min": 2.5}},
+    "zedrhdr_wide": {"step": "ZED R HDR - Wide lens.step", "axes": "-y,x,z", "origin": [9.104, -0.933, -1.472], "bracket_crop": {"half_width": 89.85, "x_min": 2.5}},
+    "zedrhdr_narrow": {"step": "ZED R HDR - Narrow lens.step", "axes": "-y,x,z", "origin": [8.566, 24.554, 8.489], "bracket_crop": {"half_width": 89.85, "x_min": 2.5}},
+    "zedrhdrmax_wide": {"step": "ZED R Max HDR - Wide lens.step", "axes": "-y,x,z", "origin": [9.104, -0.933, -1.472], "bracket_crop": {"half_width": 115.35, "x_min": 2.5}},
+    "zedrhdrmax_narrow": {"step": "ZED R Max HDR - Narrow lens.step", "axes": "-y,x,z", "origin": [9.104, -0.933, -1.472], "bracket_crop": {"half_width": 115.35, "x_min": 2.5}},
+    "zedronegs_wide": {"step": "ZED R One GS - Wide lens.step", "axes": "-y,x,z", "origin": [0, 0, 0], "bracket_crop": {"half_width": 30.35, "x_min": 1.0}},
+    "zedronegs_narrow": {"step": "ZED R One GS - Narrow lens.step", "axes": "-y,x,z", "origin": [0, 0, 0], "bracket_crop": {"half_width": 30.35, "x_min": 1.0}},
+    "zedronehdr_wide": {"step": "ZED R One HDR - Wide lens.step", "axes": "-y,x,z", "origin": [0, 0, 0], "bracket_crop": {"half_width": 30.35, "x_min": 1.0}},
+    "zedronehdr_narrow": {"step": "ZED R One HDR - Narrow lens.step", "axes": "-y,x,z", "origin": [0, 0, 0], "bracket_crop": {"half_width": 30.35, "x_min": 1.0}}
+  },
+  "brackets": {
+    "zedr_bracket": {"mesh": "zedrgs_wide", "arm_outer": 92.45, "pivot": [-13.8, 22.5], "lock": [-4.8, 22.5], "base_center": [-26.8, -27.5]},
+    "zedrmax_bracket": {"mesh": "zedrhdrmax_wide", "arm_outer": 117.95, "pivot": [-13.8, 22.5], "lock": [-4.8, 22.5], "base_center": [-26.8, -27.5]},
+    "zedrone_bracket": {"mesh": "zedronegs_wide", "arm_outer": 32.95, "pivot": [-15.3, 22.5], "lock": [-6.3, 22.5], "base_center": [-28.3, -27.5]}
+  }
+}
