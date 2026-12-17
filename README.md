@@ -75,9 +75,11 @@ where `camera_model` can be one of 'zed', 'zedm', 'zed2', 'zed2i', 'zedx', 'zedx
 
 | Camera model | Lens options |
 | --- | --- |
-| `zedx`, `zedxm`, `zedrgs`, `zedrhdr`, `zedrhdrmax`, `zedxonegs`, `zedronegs`, `zedronehdr` | `wide`, `narrow` |
+| `zedx`, `zedxm`, `zed2i`, `zedrgs`, `zedrhdr`, `zedrhdrmax`, `zedxonegs`, `zedronegs`, `zedronehdr` | `wide`, `narrow` |
 | `zedxones`, `zedxonecore` | `wide`, `narrow`, `fisheye` |
 | other models | single option, `camera_lens` is ignored |
+
+For the `zed2i`, `camera_lens` changes only the position of the left and right camera frames: both lenses use the same 3D model. `narrow` is the 4 mm narrow lens fitted to the ZED 2i built before May 2026. The current 4.6 mm narrow lens is not measured yet.
 
 The ZED SDK does not distinguish the ZED R cameras from the ZED X cameras, and the ZED X One S from the ZED X One GS. Set `camera_model` explicitly to get the right 3D model: `zedrgs` (ZED R GS, ZED X for the SDK), `zedrhdr` (ZED R HDR, ZED X HDR for the SDK), `zedrhdrmax` (ZED R Max HDR, ZED X HDR Max for the SDK), `zedronegs` (ZED R One GS, ZED X One GS for the SDK), `zedronehdr` (ZED R One HDR, ZED X One HDR for the SDK), `zedxones` (ZED X One S, ZED X One GS for the SDK).
 
