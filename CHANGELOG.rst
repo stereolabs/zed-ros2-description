@@ -4,6 +4,7 @@ Changelog for package zed_description
 
 Forthcoming
 -----------
+
 * Place the left and right camera frames of the ZED X, ZED X Mini, ZED X Nano and ZED 2i at the measured depth origin (entrance pupil of the left lens)
 * Add the ``camera_lens`` argument (``wide``, ``narrow`` or ``fisheye``) to select the lens option of the camera
 * Update the 3D models of all the cameras from the Stereolabs CAD files (https://www.stereolabs.com/3dmodels), with one model for each lens option
@@ -11,6 +12,7 @@ Forthcoming
 * Add the ``camera_lens`` argument to ``zed_viz.launch.py``
 * Add ``scripts/step_to_stl.py`` to generate the meshes from the Stereolabs STEP files
 * Add the ZED R tilting bracket: ``enable_bracket`` and ``bracket_tilt`` (degrees, positive down) options, with ``<camera_name>_bracket_link`` at the center of the base as root
+* Contributors: Walter Lucetti
 
 0.2.0 (2026-10-07)
 ------------------
