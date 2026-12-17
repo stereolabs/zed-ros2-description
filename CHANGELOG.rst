@@ -2,6 +2,13 @@
 Changelog for package zed_description
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+
+* Correct the position of the ZED 2i left and right camera frames (depth origin): 10.8 mm in front of the mounting thread with the wide lens, instead of 18.2 mm
+* Add the ``narrow`` lens option to the ZED 2i: 9.3 mm in front of the mounting thread, for the 4 mm narrow lens of the cameras built before May 2026
+* Contributors: Walter Lucetti
+
 0.3.0 (2026-12-17)
 ------------------
 

@@ -28,7 +28,8 @@
       - lens: the lens option, wide (default), narrow or fisheye. It selects the 3D model of the cameras
         available with several lens options (zedx, zedxm, zedrgs, zedrhdr, zedrhdrmax, zedxonegs, zedxones,
         zedronegs, zedronehdr, zedxonecore; fisheye only for zedxones and zedxonecore) and, where it is
-        known, the position of the left and right camera frames (entrance pupil of the lens).
+        known, the position of the left and right camera frames (entrance pupil of the lens). For the zed2i
+        it selects only the position of the camera frames (same 3D model for both lenses).
         Ignored by the other models.
       - enable_gnss: if true enable the URDF link
       - enable_bracket: ZED R and ZED R One only. If true add the tilting bracket: <name>_bracket_link, at the
@@ -76,10 +77,11 @@
       <xacro:property name="bottom_slope" value="0.0" />
       <xacro:property name="screw_offset_x" value="-0.01" />
       <xacro:property name="screw_offset_z" value="0.0" />
-      <xacro:property name="optical_offset_x" value="0.0182" />
+      <!-- narrow: 4 mm lens of the units built before May 2026. The current 4.6 mm narrow lens is not measured yet. -->
+      <xacro:property name="optical_offset_x" value="${0.0093 if lens == 'narrow' else 0.0108}" />
       <xacro:property name="mono" value="false" />
       <xacro:property name="mat" value="0.25 0.25 0.25 1.0" />
-      <xacro:property name="lenses" value="" />
+      <xacro:property name="lenses" value="wide narrow" />
     </xacro:if>
     <xacro:if value="${model == 'zedx'}">
       <xacro:property name="baseline" value="0.12" />
@@ -279,11 +281,12 @@
       <xacro:property name="lenses" value="wide narrow fisheye" />
     </xacro:if>
 
-    <!-- Mesh: <model>_<lens>.stl for the models available with several lens options, <model>.stl otherwise -->
+    <!-- Mesh: <model>_<lens>.stl for the models available with several lens options, <model>.stl otherwise.
+         The ZED 2i lens options share the same 3D model. -->
     <xacro:if value="${lenses != '' and lens not in lenses.split()}">
       ${xacro.fatal("Lens '" + lens + "' is not available for the camera model '" + model + "'. Valid options: " + lenses)}
     </xacro:if>
-    <xacro:property name="mesh_name" value="${model + '_' + lens if lenses != '' else model}" />
+    <xacro:property name="mesh_name" value="${model + '_' + lens if lenses != '' and model != 'zed2i' else model}" />
 
     <!-- Camera mounting point (the threaded screw hole in the bottom) -->
     <link name="${name}_camera_link" />
